@@ -11,7 +11,7 @@ function Hero({
   name = '你好，我是 Developer',
   title = '全栈工程师 / 产品设计师',
   description = '专注于构建简洁、现代、有灵魂的 Web 产品。热爱开源，追求优雅的代码与细腻的交互体验。',
-  avatarUrl = 'https://api.dicebear.com/9.x/glass/svg?seed=portfolio',
+  avatarUrl = '/images/avatar/avatar.svg',
 }: HeroProps) {
   const reduceMotion = useReducedMotion()
   const fade = (delay: number) =>
