@@ -1,5 +1,6 @@
 import Reveal from './Reveal'
 import ContactForm from './ContactForm'
+import { useI18n } from '../i18n/useI18n'
 
 interface ContactLink {
   label: string
@@ -24,18 +25,20 @@ const links: ContactLink[] = [
 ]
 
 function Contact() {
+  const { t } = useI18n()
+
   return (
     <section id="contact" className="relative px-6 py-24 md:py-32">
       <div className="mx-auto max-w-4xl">
         <Reveal as="div" className="mb-16 text-center">
           <p className="mb-4 text-sm font-medium tracking-widest uppercase text-gunmetal-400">
-            Get In Touch
+            {t.contact.label}
           </p>
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight bg-gradient-to-r from-gunmetal-50 via-gunmetal-100 to-gunmetal-400 bg-clip-text text-transparent">
-            联系方式
+            {t.contact.heading}
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-gunmetal-300">
-            对合作机会、技术交流或任何想法感兴趣？欢迎通过以下方式联系我。
+            {t.contact.description}
           </p>
         </Reveal>
 
@@ -44,7 +47,7 @@ function Contact() {
         </Reveal>
 
         <p className="mb-5 text-center text-xs uppercase tracking-widest text-gunmetal-500">
-          或直接通过以下方式联系
+          {t.contact.orDirect}
         </p>
 
         <ul className="grid gap-4 sm:grid-cols-2">

@@ -1,18 +1,20 @@
 import { projects, type Project } from '../data/projects'
+import { useI18n } from '../i18n/useI18n'
 import Reveal from './Reveal'
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const { t, format } = useI18n()
+
   return (
     <Reveal
       as="article"
       delay={(index % 2) * 100}
       className="group relative flex flex-col overflow-hidden rounded-2xl border border-gunmetal-700/60 bg-gunmetal-900/40 backdrop-blur transition duration-500 hover:border-gunmetal-400/60 hover:-translate-y-1 hover:shadow-2xl hover:shadow-gunmetal-500/10"
     >
-      {/* 截图（aspect-video 预留空间防 CLS） */}
       <div className="relative aspect-video overflow-hidden bg-gunmetal-800">
         <img
           src={project.image}
-          alt={`${project.title} 截图`}
+          alt={format(t.projects.screenshotAlt, { title: project.title })}
           loading="lazy"
           decoding="async"
           width={800}
@@ -22,7 +24,6 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <div className="absolute inset-0 bg-gradient-to-t from-gunmetal-950/80 via-gunmetal-950/20 to-transparent opacity-60 group-hover:opacity-40 transition" />
       </div>
 
-      {/* 内容 */}
       <div className="flex flex-1 flex-col p-6">
         <h3 className="text-xl font-semibold bg-gradient-to-r from-gunmetal-50 to-gunmetal-300 bg-clip-text text-transparent">
           {project.title}
@@ -31,7 +32,6 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           {project.description}
         </p>
 
-        {/* 技术栈标签 */}
         <ul className="mt-5 flex flex-wrap gap-2">
           {project.tags.map((tag) => (
             <li
@@ -43,7 +43,6 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           ))}
         </ul>
 
-        {/* 链接 */}
         <div className="mt-6 flex items-center gap-4 border-t border-gunmetal-700/60 pt-4">
           {project.liveUrl && (
             <a
@@ -52,7 +51,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-sm font-medium text-gunmetal-100 transition hover:text-gunmetal-50"
             >
-              在线预览
+              {t.projects.linkLive}
               <span aria-hidden>↗</span>
             </a>
           )}
@@ -63,7 +62,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 text-sm font-medium text-gunmetal-400 transition hover:text-gunmetal-100"
             >
-              源代码
+              {t.projects.linkRepo}
               <span aria-hidden>→</span>
             </a>
           )}
@@ -74,19 +73,20 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 }
 
 function Projects() {
+  const { t } = useI18n()
+
   return (
     <section id="projects" className="relative px-6 py-24 md:py-32">
       <div className="mx-auto max-w-6xl">
-        {/* 标题 */}
         <Reveal as="div" className="mb-16 text-center">
           <p className="mb-4 text-sm font-medium tracking-widest uppercase text-gunmetal-400">
-            Selected Work
+            {t.projects.label}
           </p>
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight bg-gradient-to-r from-gunmetal-50 via-gunmetal-100 to-gunmetal-400 bg-clip-text text-transparent">
-            项目展示
+            {t.projects.heading}
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-gunmetal-300">
-            聚焦 AI 产品、Agent 智能体与效率工具类自研项目。
+            {t.projects.description}
           </p>
         </Reveal>
 
@@ -100,16 +100,16 @@ function Projects() {
           <Reveal className="rounded-2xl border border-dashed border-gunmetal-700/60 bg-gunmetal-900/30 p-12 text-center backdrop-blur">
             <p className="text-4xl mb-4">🚧</p>
             <h3 className="text-xl font-semibold bg-gradient-to-r from-gunmetal-50 to-gunmetal-400 bg-clip-text text-transparent">
-              作品整理中
+              {t.projects.emptyTitle}
             </h3>
             <p className="mx-auto mt-3 max-w-md text-gunmetal-300">
-              首批自研项目正在打磨中，敬请期待。欢迎通过下方联系方式与我交流 AI 产品与独立开发的想法。
+              {t.projects.emptyDescription}
             </p>
             <a
               href="#contact"
               className="mt-6 inline-flex items-center gap-2 rounded-full border border-gunmetal-600 bg-gunmetal-800/60 px-5 py-2.5 text-sm font-medium text-gunmetal-100 transition hover:border-gunmetal-400 hover:bg-gunmetal-700/60"
             >
-              联系交流 <span aria-hidden>→</span>
+              {t.projects.emptyCta} <span aria-hidden>→</span>
             </a>
           </Reveal>
         )}

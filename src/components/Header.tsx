@@ -1,14 +1,17 @@
 import { useEffect, useState } from 'react'
 import ThemeToggle from './ThemeToggle'
+import LanguageToggle from './LanguageToggle'
+import { useI18n } from '../i18n/useI18n'
 
-const navLinks = [
-  { href: '#hero', label: '首页' },
-  { href: '#about', label: '关于' },
-  { href: '#projects', label: '项目' },
-  { href: '#contact', label: '联系' },
+const navItems = [
+  { href: '#hero', key: 'home' as const },
+  { href: '#about', key: 'about' as const },
+  { href: '#projects', key: 'projects' as const },
+  { href: '#contact', key: 'contact' as const },
 ]
 
 function Header() {
+  const { t } = useI18n()
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeId, setActiveId] = useState('hero')
@@ -21,8 +24,8 @@ function Header() {
   }, [])
 
   useEffect(() => {
-    const sections = navLinks
-      .map((link) => document.querySelector(link.href))
+    const sections = navItems
+      .map((item) => document.querySelector(item.href))
       .filter((el): el is HTMLElement => el instanceof HTMLElement)
 
     const observer = new IntersectionObserver(
@@ -51,23 +54,23 @@ function Header() {
           href="#hero"
           className="text-lg font-bold bg-gradient-to-r from-gunmetal-50 to-gunmetal-400 bg-clip-text text-transparent"
         >
-          Portfolio
+          {t.brand}
         </a>
 
         {/* 桌面菜单 */}
         <ul className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => {
-            const id = link.href.slice(1)
+          {navItems.map((item) => {
+            const id = item.href.slice(1)
             const active = activeId === id
             return (
-              <li key={link.href}>
+              <li key={item.href}>
                 <a
-                  href={link.href}
+                  href={item.href}
                   className={`relative text-sm font-medium transition ${
                     active ? 'text-gunmetal-50' : 'text-gunmetal-300 hover:text-gunmetal-50'
                   }`}
                 >
-                  {link.label}
+                  {t.nav[item.key]}
                   {active && (
                     <span className="absolute -bottom-1 left-0 right-0 h-px bg-gradient-to-r from-gunmetal-200 to-gunmetal-500" />
                   )}
@@ -77,13 +80,14 @@ function Header() {
           })}
         </ul>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
+          <LanguageToggle />
           <ThemeToggle />
 
           {/* 移动端菜单按钮 */}
           <button
             type="button"
-            aria-label="切换菜单"
+            aria-label={t.nav.toggleMenu}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((v) => !v)}
             className="md:hidden flex h-10 w-10 items-center justify-center rounded-lg border border-gunmetal-700 text-gunmetal-200"
@@ -96,14 +100,14 @@ function Header() {
       {/* 移动端下拉菜单 */}
       {menuOpen && (
         <ul className="md:hidden border-t border-gunmetal-800/60 bg-gunmetal-950/95 backdrop-blur-md px-6 py-4 flex flex-col gap-4">
-          {navLinks.map((link) => (
-            <li key={link.href}>
+          {navItems.map((item) => (
+            <li key={item.href}>
               <a
-                href={link.href}
+                href={item.href}
                 onClick={() => setMenuOpen(false)}
                 className="block text-sm font-medium text-gunmetal-200 transition hover:text-gunmetal-50"
               >
-                {link.label}
+                {t.nav[item.key]}
               </a>
             </li>
           ))}
