@@ -1,4 +1,5 @@
 import Reveal from './Reveal'
+import ContactForm from './ContactForm'
 
 interface ContactLink {
   label: string
@@ -37,6 +38,14 @@ function Contact() {
             对合作机会、技术交流或任何想法感兴趣？欢迎通过以下方式联系我。
           </p>
         </Reveal>
+
+        <Reveal className="mb-10">
+          <ContactForm />
+        </Reveal>
+
+        <p className="mb-5 text-center text-xs uppercase tracking-widest text-gunmetal-500">
+          或直接通过以下方式联系
+        </p>
 
         <ul className="grid gap-4 sm:grid-cols-2">
           {links.map((item, i) => (

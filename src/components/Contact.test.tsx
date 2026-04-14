@@ -3,9 +3,10 @@ import { render, screen } from '@testing-library/react'
 import Contact from './Contact'
 
 describe('<Contact />', () => {
-  it('renders heading and 2 contact links', () => {
+  it('renders heading, contact form and 2 contact links', () => {
     render(<Contact />)
     expect(screen.getByRole('heading', { name: '联系方式' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /发送/ })).toBeInTheDocument()
     const links = screen.getAllByRole('link')
     expect(links.length).toBe(2)
   })
