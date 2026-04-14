@@ -30,7 +30,7 @@ function Contact() {
           <p className="mb-4 text-sm font-medium tracking-widest uppercase text-gunmetal-400">
             Get In Touch
           </p>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight bg-gradient-to-r from-white via-gunmetal-100 to-gunmetal-400 bg-clip-text text-transparent">
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight bg-gradient-to-r from-gunmetal-50 via-gunmetal-100 to-gunmetal-400 bg-clip-text text-transparent">
             联系方式
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-gunmetal-300">
@@ -54,7 +54,7 @@ function Contact() {
                   <span className="block text-xs uppercase tracking-widest text-gunmetal-400">
                     {item.label}
                   </span>
-                  <span className="block truncate text-sm font-medium text-gunmetal-100 group-hover:text-white">
+                  <span className="block truncate text-sm font-medium text-gunmetal-100 group-hover:text-gunmetal-50">
                     {item.value}
                   </span>
                 </span>

@@ -35,7 +35,7 @@ function Hero({
             style={{ animationDelay: '100ms' }}
             className="hero-fade-up text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight"
           >
-            <span className="bg-gradient-to-r from-white via-gunmetal-100 to-gunmetal-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-gunmetal-50 via-gunmetal-100 to-gunmetal-400 bg-clip-text text-transparent">
               {name}
             </span>
           </h1>

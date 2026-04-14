@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import ThemeToggle from './ThemeToggle'
 
 const navLinks = [
   { href: '#hero', label: '首页' },
@@ -48,7 +49,7 @@ function Header() {
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <a
           href="#hero"
-          className="text-lg font-bold bg-gradient-to-r from-white to-gunmetal-400 bg-clip-text text-transparent"
+          className="text-lg font-bold bg-gradient-to-r from-gunmetal-50 to-gunmetal-400 bg-clip-text text-transparent"
         >
           Portfolio
         </a>
@@ -63,7 +64,7 @@ function Header() {
                 <a
                   href={link.href}
                   className={`relative text-sm font-medium transition ${
-                    active ? 'text-white' : 'text-gunmetal-300 hover:text-white'
+                    active ? 'text-gunmetal-50' : 'text-gunmetal-300 hover:text-gunmetal-50'
                   }`}
                 >
                   {link.label}
@@ -76,16 +77,20 @@ function Header() {
           })}
         </ul>
 
-        {/* 移动端菜单按钮 */}
-        <button
-          type="button"
-          aria-label="切换菜单"
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((v) => !v)}
-          className="md:hidden flex h-10 w-10 items-center justify-center rounded-lg border border-gunmetal-700 text-gunmetal-200"
-        >
-          <span className="text-xl leading-none">{menuOpen ? '✕' : '☰'}</span>
-        </button>
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
+
+          {/* 移动端菜单按钮 */}
+          <button
+            type="button"
+            aria-label="切换菜单"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((v) => !v)}
+            className="md:hidden flex h-10 w-10 items-center justify-center rounded-lg border border-gunmetal-700 text-gunmetal-200"
+          >
+            <span className="text-xl leading-none">{menuOpen ? '✕' : '☰'}</span>
+          </button>
+        </div>
       </nav>
 
       {/* 移动端下拉菜单 */}
@@ -96,7 +101,7 @@ function Header() {
               <a
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="block text-sm font-medium text-gunmetal-200 transition hover:text-white"
+                className="block text-sm font-medium text-gunmetal-200 transition hover:text-gunmetal-50"
               >
                 {link.label}
               </a>

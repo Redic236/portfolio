@@ -9,7 +9,7 @@ function About() {
           <p className="mb-4 text-sm font-medium tracking-widest uppercase text-gunmetal-400">
             About Me
           </p>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight bg-gradient-to-r from-white via-gunmetal-100 to-gunmetal-400 bg-clip-text text-transparent">
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight bg-gradient-to-r from-gunmetal-50 via-gunmetal-100 to-gunmetal-400 bg-clip-text text-transparent">
             关于我
           </h2>
         </Reveal>
@@ -39,7 +39,7 @@ function About() {
                   {group.items.map((item) => (
                     <li
                       key={item}
-                      className="rounded-lg border border-gunmetal-700/60 bg-gradient-to-br from-gunmetal-800/60 to-gunmetal-900/60 px-4 py-2 text-sm font-medium text-gunmetal-100 backdrop-blur transition hover:border-gunmetal-400/60 hover:text-white"
+                      className="rounded-lg border border-gunmetal-700/60 bg-gradient-to-br from-gunmetal-800/60 to-gunmetal-900/60 px-4 py-2 text-sm font-medium text-gunmetal-100 backdrop-blur transition hover:border-gunmetal-400/60 hover:text-gunmetal-50"
                     >
                       {item}
                     </li>

@@ -8,7 +8,7 @@ import Analytics from './components/Analytics'
 
 function App() {
   return (
-    <div className="bg-gunmetal-950 text-white">
+    <div className="bg-gunmetal-950 text-gunmetal-50">
       <Header />
       <Hero />
       <About />

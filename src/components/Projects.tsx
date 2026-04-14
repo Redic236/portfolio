@@ -24,7 +24,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
       {/* 内容 */}
       <div className="flex flex-1 flex-col p-6">
-        <h3 className="text-xl font-semibold bg-gradient-to-r from-white to-gunmetal-300 bg-clip-text text-transparent">
+        <h3 className="text-xl font-semibold bg-gradient-to-r from-gunmetal-50 to-gunmetal-300 bg-clip-text text-transparent">
           {project.title}
         </h3>
         <p className="mt-3 flex-1 text-sm leading-relaxed text-gunmetal-300">
@@ -50,7 +50,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-sm font-medium text-gunmetal-100 transition hover:text-white"
+              className="inline-flex items-center gap-1 text-sm font-medium text-gunmetal-100 transition hover:text-gunmetal-50"
             >
               在线预览
               <span aria-hidden>↗</span>
@@ -82,7 +82,7 @@ function Projects() {
           <p className="mb-4 text-sm font-medium tracking-widest uppercase text-gunmetal-400">
             Selected Work
           </p>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight bg-gradient-to-r from-white via-gunmetal-100 to-gunmetal-400 bg-clip-text text-transparent">
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight bg-gradient-to-r from-gunmetal-50 via-gunmetal-100 to-gunmetal-400 bg-clip-text text-transparent">
             项目展示
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-gunmetal-300">
@@ -99,7 +99,7 @@ function Projects() {
         ) : (
           <Reveal className="rounded-2xl border border-dashed border-gunmetal-700/60 bg-gunmetal-900/30 p-12 text-center backdrop-blur">
             <p className="text-4xl mb-4">🚧</p>
-            <h3 className="text-xl font-semibold bg-gradient-to-r from-white to-gunmetal-400 bg-clip-text text-transparent">
+            <h3 className="text-xl font-semibold bg-gradient-to-r from-gunmetal-50 to-gunmetal-400 bg-clip-text text-transparent">
               作品整理中
             </h3>
             <p className="mx-auto mt-3 max-w-md text-gunmetal-300">
