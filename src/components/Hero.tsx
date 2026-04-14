@@ -1,5 +1,3 @@
-import { motion, useReducedMotion } from 'framer-motion'
-
 interface HeroProps {
   name?: string
   title?: string
@@ -13,16 +11,6 @@ function Hero({
   description = '以产品视角洞察需求，用开发能力实现落地的独立创作者。深耕互联网产品设计与自主研发，高效完成从 0 到 1 的产品全流程搭建。',
   avatarUrl = '/images/avatar/avatar.svg',
 }: HeroProps) {
-  const reduceMotion = useReducedMotion()
-  const fade = (delay: number) =>
-    reduceMotion
-      ? {}
-      : {
-          initial: { opacity: 0, y: 24 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.8, delay, ease: [0.16, 1, 0.3, 1] as const },
-        }
-
   return (
     <section
       id="hero"
@@ -37,37 +25,37 @@ function Hero({
       <div className="max-w-5xl w-full flex flex-col-reverse md:flex-row items-center gap-12 md:gap-16">
         {/* 左侧：文字内容 */}
         <div className="flex-1 text-center md:text-left">
-          <motion.p
-            {...fade(0)}
-            className="mb-4 text-sm font-medium tracking-widest uppercase text-gunmetal-400"
+          <p
+            style={{ animationDelay: '0ms' }}
+            className="hero-fade-up mb-4 text-sm font-medium tracking-widest uppercase text-gunmetal-400"
           >
             Welcome to my portfolio
-          </motion.p>
-          <motion.h1
-            {...fade(0.1)}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight"
+          </p>
+          <h1
+            style={{ animationDelay: '100ms' }}
+            className="hero-fade-up text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight tracking-tight"
           >
             <span className="bg-gradient-to-r from-white via-gunmetal-100 to-gunmetal-400 bg-clip-text text-transparent">
               {name}
             </span>
-          </motion.h1>
-          <motion.h2
-            {...fade(0.2)}
-            className="mt-4 text-xl sm:text-2xl md:text-3xl font-medium bg-gradient-to-r from-gunmetal-200 to-gunmetal-500 bg-clip-text text-transparent"
+          </h1>
+          <h2
+            style={{ animationDelay: '200ms' }}
+            className="hero-fade-up mt-4 text-xl sm:text-2xl md:text-3xl font-medium bg-gradient-to-r from-gunmetal-200 to-gunmetal-500 bg-clip-text text-transparent"
           >
             {title}
-          </motion.h2>
-          <motion.p
-            {...fade(0.3)}
-            className="mt-6 max-w-xl text-base md:text-lg leading-relaxed text-gunmetal-300 mx-auto md:mx-0"
+          </h2>
+          <p
+            style={{ animationDelay: '300ms' }}
+            className="hero-fade-up mt-6 max-w-xl text-base md:text-lg leading-relaxed text-gunmetal-300 mx-auto md:mx-0"
           >
             {description}
-          </motion.p>
+          </p>
 
           {/* 行动按钮 */}
-          <motion.div
-            {...fade(0.4)}
-            className="mt-10 flex flex-wrap gap-4 justify-center md:justify-start"
+          <div
+            style={{ animationDelay: '400ms' }}
+            className="hero-fade-up mt-10 flex flex-wrap gap-4 justify-center md:justify-start"
           >
             <a
               href="#projects"
@@ -82,13 +70,13 @@ function Hero({
             >
               联系我
             </a>
-          </motion.div>
+          </div>
         </div>
 
         {/* 右侧：头像 */}
-        <motion.div
-          {...fade(0.15)}
-          className="flex-shrink-0"
+        <div
+          style={{ animationDelay: '150ms' }}
+          className="hero-fade-up flex-shrink-0"
         >
           <div className="relative">
             {/* 渐变边框光圈 */}
@@ -98,13 +86,15 @@ function Hero({
                 src={avatarUrl}
                 alt={`${name} 的头像`}
                 loading="eager"
+                decoding="async"
+                fetchPriority="high"
                 width={256}
                 height={256}
                 className="h-full w-full object-cover"
               />
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
 
       {/* 向下滚动指示器 */}

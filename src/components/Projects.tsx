@@ -1,32 +1,22 @@
-import { motion, useReducedMotion } from 'framer-motion'
 import { projects, type Project } from '../data/projects'
 import Reveal from './Reveal'
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const reduceMotion = useReducedMotion()
-  const motionProps = reduceMotion
-    ? {}
-    : {
-        initial: { opacity: 0, y: 32 },
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, margin: '-80px' },
-        transition: {
-          duration: 0.7,
-          delay: (index % 2) * 0.1,
-          ease: [0.16, 1, 0.3, 1] as const,
-        },
-      }
-
   return (
-    <motion.article
-      {...motionProps}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-gunmetal-700/60 bg-gunmetal-900/40 backdrop-blur transition duration-500 hover:border-gunmetal-400/60 hover:-translate-y-1 hover:shadow-2xl hover:shadow-gunmetal-500/10">
-      {/* 截图 */}
+    <Reveal
+      as="article"
+      delay={(index % 2) * 100}
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-gunmetal-700/60 bg-gunmetal-900/40 backdrop-blur transition duration-500 hover:border-gunmetal-400/60 hover:-translate-y-1 hover:shadow-2xl hover:shadow-gunmetal-500/10"
+    >
+      {/* 截图（aspect-video 预留空间防 CLS） */}
       <div className="relative aspect-video overflow-hidden bg-gunmetal-800">
         <img
           src={project.image}
           alt={`${project.title} 截图`}
           loading="lazy"
+          decoding="async"
+          width={800}
+          height={450}
           className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-gunmetal-950/80 via-gunmetal-950/20 to-transparent opacity-60 group-hover:opacity-40 transition" />
@@ -79,7 +69,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           )}
         </div>
       </div>
-    </motion.article>
+    </Reveal>
   )
 }
 
