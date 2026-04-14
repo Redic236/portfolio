@@ -1,3 +1,5 @@
+import Reveal from './Reveal'
+
 interface ContactLink {
   label: string
   value: string
@@ -36,7 +38,7 @@ function Contact() {
   return (
     <section id="contact" className="relative px-6 py-24 md:py-32">
       <div className="mx-auto max-w-4xl">
-        <header className="mb-16 text-center">
+        <Reveal as="div" className="mb-16 text-center">
           <p className="mb-4 text-sm font-medium tracking-widest uppercase text-gunmetal-400">
             Get In Touch
           </p>
@@ -46,11 +48,11 @@ function Contact() {
           <p className="mx-auto mt-4 max-w-xl text-gunmetal-300">
             对合作机会、技术交流或任何想法感兴趣？欢迎通过以下方式联系我。
           </p>
-        </header>
+        </Reveal>
 
         <ul className="grid gap-4 sm:grid-cols-2">
-          {links.map((item) => (
-            <li key={item.label}>
+          {links.map((item, i) => (
+            <Reveal as="li" key={item.label} delay={i * 0.08}>
               <a
                 href={item.href}
                 target={item.href.startsWith('mailto') ? undefined : '_blank'}
@@ -72,7 +74,7 @@ function Contact() {
                   →
                 </span>
               </a>
-            </li>
+            </Reveal>
           ))}
         </ul>
       </div>

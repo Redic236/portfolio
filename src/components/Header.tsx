@@ -10,12 +10,31 @@ const navLinks = [
 function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [activeId, setActiveId] = useState('hero')
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    const sections = navLinks
+      .map((link) => document.querySelector(link.href))
+      .filter((el): el is HTMLElement => el instanceof HTMLElement)
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActiveId(entry.target.id)
+        })
+      },
+      { rootMargin: '-40% 0px -55% 0px' },
+    )
+
+    sections.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
   }, [])
 
   return (
@@ -36,16 +55,25 @@ function Header() {
 
         {/* 桌面菜单 */}
         <ul className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                className="text-sm font-medium text-gunmetal-300 transition hover:text-white"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
+          {navLinks.map((link) => {
+            const id = link.href.slice(1)
+            const active = activeId === id
+            return (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  className={`relative text-sm font-medium transition ${
+                    active ? 'text-white' : 'text-gunmetal-300 hover:text-white'
+                  }`}
+                >
+                  {link.label}
+                  {active && (
+                    <span className="absolute -bottom-1 left-0 right-0 h-px bg-gradient-to-r from-gunmetal-200 to-gunmetal-500" />
+                  )}
+                </a>
+              </li>
+            )
+          })}
         </ul>
 
         {/* 移动端菜单按钮 */}

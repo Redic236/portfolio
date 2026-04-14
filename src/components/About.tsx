@@ -1,21 +1,22 @@
 import { skills } from '../data/skills'
+import Reveal from './Reveal'
 
 function About() {
   return (
     <section id="about" className="relative px-6 py-24 md:py-32">
       <div className="mx-auto max-w-5xl">
-        <header className="mb-16 text-center">
+        <Reveal as="div" className="mb-16 text-center">
           <p className="mb-4 text-sm font-medium tracking-widest uppercase text-gunmetal-400">
             About Me
           </p>
           <h2 className="text-4xl md:text-5xl font-bold tracking-tight bg-gradient-to-r from-white via-gunmetal-100 to-gunmetal-400 bg-clip-text text-transparent">
             关于我
           </h2>
-        </header>
+        </Reveal>
 
         <div className="grid gap-12 md:grid-cols-5">
           {/* 简介 */}
-          <div className="md:col-span-2 space-y-4 text-gunmetal-300 leading-relaxed">
+          <Reveal className="md:col-span-2 space-y-4 text-gunmetal-300 leading-relaxed">
             <p>
               五年以上 Web 开发经验，专注于构建高性能、可维护的产品级应用。
             </p>
@@ -25,12 +26,12 @@ function About() {
             <p className="text-gunmetal-400">
               当前关注：AI 工程化、边缘计算、Web 性能优化。
             </p>
-          </div>
+          </Reveal>
 
           {/* 技能 */}
           <div className="md:col-span-3 space-y-6">
-            {skills.map((group) => (
-              <div key={group.category}>
+            {skills.map((group, i) => (
+              <Reveal key={group.category} delay={i * 0.1}>
                 <h3 className="mb-3 text-sm font-semibold tracking-wider uppercase text-gunmetal-400">
                   {group.category}
                 </h3>
@@ -44,7 +45,7 @@ function About() {
                     </li>
                   ))}
                 </ul>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>

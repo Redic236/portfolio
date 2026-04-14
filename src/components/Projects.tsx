@@ -1,8 +1,26 @@
+import { motion, useReducedMotion } from 'framer-motion'
 import { projects, type Project } from '../data/projects'
+import Reveal from './Reveal'
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
+  const reduceMotion = useReducedMotion()
+  const motionProps = reduceMotion
+    ? {}
+    : {
+        initial: { opacity: 0, y: 32 },
+        whileInView: { opacity: 1, y: 0 },
+        viewport: { once: true, margin: '-80px' },
+        transition: {
+          duration: 0.7,
+          delay: (index % 2) * 0.1,
+          ease: [0.16, 1, 0.3, 1] as const,
+        },
+      }
+
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-gunmetal-700/60 bg-gunmetal-900/40 backdrop-blur transition duration-500 hover:border-gunmetal-400/60 hover:-translate-y-1 hover:shadow-2xl hover:shadow-gunmetal-500/10">
+    <motion.article
+      {...motionProps}
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-gunmetal-700/60 bg-gunmetal-900/40 backdrop-blur transition duration-500 hover:border-gunmetal-400/60 hover:-translate-y-1 hover:shadow-2xl hover:shadow-gunmetal-500/10">
       {/* 截图 */}
       <div className="relative aspect-video overflow-hidden bg-gunmetal-800">
         <img
@@ -61,7 +79,7 @@ function ProjectCard({ project }: { project: Project }) {
           )}
         </div>
       </div>
-    </article>
+    </motion.article>
   )
 }
 
@@ -70,7 +88,7 @@ function Projects() {
     <section id="projects" className="relative px-6 py-24 md:py-32">
       <div className="mx-auto max-w-6xl">
         {/* 标题 */}
-        <header className="mb-16 text-center">
+        <Reveal as="div" className="mb-16 text-center">
           <p className="mb-4 text-sm font-medium tracking-widest uppercase text-gunmetal-400">
             Selected Work
           </p>
@@ -80,12 +98,12 @@ function Projects() {
           <p className="mx-auto mt-4 max-w-2xl text-gunmetal-300">
             近期参与和主导的作品，涵盖全栈开发、数据可视化与 AI 应用。
           </p>
-        </header>
+        </Reveal>
 
         {/* 卡片网格 */}
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-2">
-          {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+          {projects.map((project, i) => (
+            <ProjectCard key={project.id} project={project} index={i} />
           ))}
         </div>
       </div>
