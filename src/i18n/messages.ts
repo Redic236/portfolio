@@ -104,6 +104,8 @@ export const messages: Record<Language, MessagesShape> = {
     footer: {
       rights: '保留所有权利',
       builtWith: '由以下技术构建',
+      visitors: '总访问',
+      loading: '加载中',
     },
   },
   en: {
@@ -191,6 +193,8 @@ export const messages: Record<Language, MessagesShape> = {
     footer: {
       rights: 'All rights reserved',
       builtWith: 'Built with',
+      visitors: 'Visits',
+      loading: 'loading',
     },
   },
 }
