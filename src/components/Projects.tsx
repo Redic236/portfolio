@@ -96,16 +96,33 @@ function Projects() {
             项目展示
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-gunmetal-300">
-            近期参与和主导的作品，涵盖全栈开发、数据可视化与 AI 应用。
+            聚焦 AI 产品、Agent 智能体与效率工具类自研项目。
           </p>
         </Reveal>
 
-        {/* 卡片网格 */}
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-2">
-          {projects.map((project, i) => (
-            <ProjectCard key={project.id} project={project} index={i} />
-          ))}
-        </div>
+        {projects.length > 0 ? (
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-2">
+            {projects.map((project, i) => (
+              <ProjectCard key={project.id} project={project} index={i} />
+            ))}
+          </div>
+        ) : (
+          <Reveal className="rounded-2xl border border-dashed border-gunmetal-700/60 bg-gunmetal-900/30 p-12 text-center backdrop-blur">
+            <p className="text-4xl mb-4">🚧</p>
+            <h3 className="text-xl font-semibold bg-gradient-to-r from-white to-gunmetal-400 bg-clip-text text-transparent">
+              作品整理中
+            </h3>
+            <p className="mx-auto mt-3 max-w-md text-gunmetal-300">
+              首批自研项目正在打磨中，敬请期待。欢迎通过下方联系方式与我交流 AI 产品与独立开发的想法。
+            </p>
+            <a
+              href="#contact"
+              className="mt-6 inline-flex items-center gap-2 rounded-full border border-gunmetal-600 bg-gunmetal-800/60 px-5 py-2.5 text-sm font-medium text-gunmetal-100 transition hover:border-gunmetal-400 hover:bg-gunmetal-700/60"
+            >
+              联系交流 <span aria-hidden>→</span>
+            </a>
+          </Reveal>
+        )}
       </div>
     </section>
   )

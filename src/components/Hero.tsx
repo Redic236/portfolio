@@ -8,9 +8,9 @@ interface HeroProps {
 }
 
 function Hero({
-  name = '你好，我是 Developer',
-  title = '全栈工程师 / 产品设计师',
-  description = '专注于构建简洁、现代、有灵魂的 Web 产品。热爱开源，追求优雅的代码与细腻的交互体验。',
+  name = 'YUNMO',
+  title = '产品经理 · 独立开发者',
+  description = '以产品视角洞察需求，用开发能力实现落地的独立创作者。深耕互联网产品设计与自主研发，高效完成从 0 到 1 的产品全流程搭建。',
   avatarUrl = '/images/avatar/avatar.svg',
 }: HeroProps) {
   const reduceMotion = useReducedMotion()

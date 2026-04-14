@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { projects } from './projects'
 
 describe('projects data', () => {
-  it('exposes at least one project', () => {
-    expect(projects.length).toBeGreaterThan(0)
+  it('is an array', () => {
+    expect(Array.isArray(projects)).toBe(true)
   })
 
   it('every project has required fields', () => {

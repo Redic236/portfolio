@@ -7,7 +7,7 @@ describe('<Hero />', () => {
     render(<Hero />)
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument()
     expect(screen.getByRole('heading', { level: 2 })).toBeInTheDocument()
-    expect(screen.getByText(/专注于构建/)).toBeInTheDocument()
+    expect(screen.getByText(/独立创作者/)).toBeInTheDocument()
   })
 
   it('renders custom props', () => {

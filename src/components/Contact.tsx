@@ -10,27 +10,15 @@ interface ContactLink {
 const links: ContactLink[] = [
   {
     label: 'Email',
-    value: 'hello@example.com',
-    href: 'mailto:hello@example.com',
+    value: '3778044457@qq.com',
+    href: 'mailto:3778044457@qq.com',
     icon: '✉',
   },
   {
     label: 'GitHub',
-    value: 'github.com/yourname',
-    href: 'https://github.com/',
+    value: 'github.com/Redic236',
+    href: 'https://github.com/Redic236',
     icon: '◆',
-  },
-  {
-    label: 'Twitter',
-    value: '@yourname',
-    href: 'https://twitter.com/',
-    icon: '𝕏',
-  },
-  {
-    label: 'LinkedIn',
-    value: 'linkedin.com/in/yourname',
-    href: 'https://linkedin.com/',
-    icon: 'in',
   },
 ]
 
