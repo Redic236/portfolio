@@ -17,6 +17,7 @@ type MessagesShape = {
   contact: Record<string, string>
   form: Record<string, string>
   footer: Record<string, string>
+  guestbook: Record<string, string>
 }
 
 export const messages: Record<Language, MessagesShape> = {
@@ -28,6 +29,7 @@ export const messages: Record<Language, MessagesShape> = {
       about: '关于',
       projects: '项目',
       contact: '联系',
+      guestbook: '留言板',
       toggleMenu: '切换菜单',
       toggleToLight: '切换到浅色主题',
       toggleToDark: '切换到深色主题',
@@ -107,6 +109,20 @@ export const messages: Record<Language, MessagesShape> = {
       visitors: '总访问',
       loading: '加载中',
     },
+
+    guestbook: {
+      label: 'Guestbook',
+      heading: '留言板',
+      description: '欢迎留下你的想法、建议或打个招呼。评论基于 GitHub，登录即可参与。',
+      loading: '评论加载中...',
+      setupTitle: '留言板待配置',
+      setupIntro: '本站使用 Giscus 作为评论系统。管理员可按以下步骤启用：',
+      setupStep1: '在 GitHub 创建或复用一个公开仓库',
+      setupStep2: '在仓库 Settings → General → Features 启用 Discussions',
+      setupStep3: '安装 Giscus GitHub App：https://github.com/apps/giscus',
+      setupStep4: '访问 https://giscus.app/zh-CN 获取 4 个 data-* 值',
+      setupStep5: '将变量填入 .env 并重新部署',
+    },
   },
   en: {
     brand: 'Portfolio',
@@ -116,6 +132,7 @@ export const messages: Record<Language, MessagesShape> = {
       about: 'About',
       projects: 'Projects',
       contact: 'Contact',
+      guestbook: 'Guestbook',
       toggleMenu: 'Toggle menu',
       toggleToLight: 'Switch to light mode',
       toggleToDark: 'Switch to dark mode',
@@ -195,6 +212,23 @@ export const messages: Record<Language, MessagesShape> = {
       builtWith: 'Built with',
       visitors: 'Visits',
       loading: 'loading',
+    },
+
+    guestbook: {
+      label: 'Guestbook',
+      heading: 'Guestbook',
+      description:
+        'Leave a thought, a suggestion, or just say hi. Comments are powered by GitHub — sign in to join.',
+      loading: 'Loading comments...',
+      setupTitle: 'Guestbook pending setup',
+      setupIntro:
+        'This site uses Giscus for comments. Admin can enable it with these steps:',
+      setupStep1: 'Create or reuse a public GitHub repository',
+      setupStep2:
+        'Enable Discussions in Settings → General → Features',
+      setupStep3: 'Install the Giscus GitHub App at https://github.com/apps/giscus',
+      setupStep4: 'Visit https://giscus.app to get 4 data-* values',
+      setupStep5: 'Put the variables into .env and redeploy',
     },
   },
 }

@@ -8,6 +8,7 @@ const navItems = [
   { href: '#about', key: 'about' as const },
   { href: '#projects', key: 'projects' as const },
   { href: '#contact', key: 'contact' as const },
+  { href: '#guestbook', key: 'guestbook' as const },
 ]
 
 function Header() {
